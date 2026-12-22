@@ -1,14 +1,14 @@
 inc-01 — вариант 3.5 (servicepro / сервисный участок №5, sp-35)
 
-роль: докмуентирование и прфоилактика.
+роль: документирование и профилактика.
 
-хрнология
+хронология
 1. обращение: страница /variants/sp-35/ отвечает 403 forbidden.
-2. првоерка до исправления: curl -i -> http 403; при этом /api/health -> http 200, база подключена.
+2. проверка до исправления: curl -i -> http 403; при этом /api/health -> http 200, база подключена.
 3. лог nginx: open() ".../variants/sp-35/index.html" failed (13: permission denied).
 4. права (ls -l, stat, namei -l): у index.html 0000 (----------).
 5. причина: файл нельзя прочитать, поэтому nginx возвращает 403.
-6. исрпавление: chmod 644 web/public/variants/sp-35/index.html (без 777).
+6. исправление: chmod 644 web/public/variants/sp-35/index.html (без 777).
 7. после правки: curl -i -> http 200; в логе nginx новая запись 200, ошибок permission denied нет.
 
 профилактика
