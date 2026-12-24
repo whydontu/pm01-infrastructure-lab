@@ -1,17 +1,6 @@
-s2-01, вариант 3.5 (servicepro, сервисный участок №5, sp-35)
-
-ресурс: /opt/pm01-s2/status.txt (unit=SP-35), каталог root:s2readers 750, файл root:s2readers 640.
-
-матрица прав:
-
-| субъект | этап | чтение | запись | факт |
+| субъект | операция | до acl | после выдачи acl | после отзыва acl |
 |---|---|---|---|---|
-| s2operator | до acl | да | нет | unit=SP-35 / permission denied |
-| s2guest | до acl | нет | нет | permission denied |
-| s2operator | после выдачи acl | да | нет | unit=SP-35 / permission denied |
-| s2guest | после выдачи acl | да | нет | unit=SP-35 / permission denied |
-| s2operator | после отзыва acl | да | нет | unit=SP-35 / permission denied |
-| s2guest | после отзыва acl | нет | нет | permission denied |
-
-выдача acl гостю: setfacl -m u:s2guest:x на каталог и u:s2guest:r на файл.
-отзыв: setfacl -x u:s2guest с каталога и файла, временные записи удалены.
+| s2operator | чтение | разрешено (unit=sp-35) | разрешено (unit=sp-35) | разрешено (unit=sp-35) |
+| s2operator | запись | запрещено (permission denied) | запрещено (permission denied) | запрещено (permission denied) |
+| s2guest | чтение | запрещено (permission denied) | разрешено (unit=sp-35) | запрещено (permission denied) |
+| s2guest | запись | запрещено | запрещено | запрещено |
